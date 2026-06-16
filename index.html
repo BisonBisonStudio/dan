@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dan Zubrzycki — Producer &amp; Strategic Operator</title>
+<meta name="description" content="Dan Zubrzycki — producer and operator across games, film, TV, and digital. Seventeen years getting things made in the gaps between industries that don't speak the same language. Founder of Bison Bison." />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Dan Zubrzycki — Producer &amp; Operator" />
+<meta property="og:description" content="Seventeen years across games, film, TV, and digital. I build IP that communities help build. Founder of Bison Bison." />
+<meta property="og:type" content="profile" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg: #0b0a09;
+    --bg-soft: #131110;
+    --bone: #ece6da;
+    --bone-dim: #a39c8f;
+    --bone-faint: #5d574d;
+    --line: #25221e;
+    --accent: #c98b53;       /* muted prairie ochre */
+    --accent-deep: #9a6638;
+    --maxw: 1180px;
+    --gut: clamp(22px, 5vw, 88px);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--bone);
+    font-family: "Inter", system-ui, sans-serif;
+    font-weight: 400;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  /* cinematic grain */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: screen;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* soft top vignette glow */
+  body::after {
+    content: "";
+    position: fixed;
+    top: -30vh; left: 50%;
+    transform: translateX(-50%);
+    width: 120vw; height: 80vh;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(201,139,83,0.10), transparent 60%);
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gut); position: relative; z-index: 2; }
+
+  /* ---------- shared type ---------- */
+  .eyebrow {
+    font-size: 11.5px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 26px; height: 1px;
+    background: var(--accent);
+    opacity: 0.65;
+  }
+
+  .serif { font-family: "Fraunces", Georgia, serif; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px var(--gut);
+    transition: background .4s ease, border-color .4s ease, backdrop-filter .4s ease;
+    border-bottom: 1px solid transparent;
+  }
+  nav.scrolled {
+    background: rgba(11,10,9,0.72);
+    backdrop-filter: blur(14px) saturate(120%);
+    border-bottom: 1px solid var(--line);
+  }
+  .mark {
+    font-family: "Fraunces", serif;
+    font-weight: 500;
+    font-size: 17px;
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .mark span { color: var(--accent); font-style: italic; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a {
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    color: var(--bone-dim);
+    transition: color .25s ease;
+  }
+  .nav-links a:hover { color: var(--bone); }
+  .nav-cta {
+    border: 1px solid var(--line);
+    padding: 8px 16px;
+    border-radius: 100px;
+    color: var(--bone) !important;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .nav-cta:hover { border-color: var(--accent); background: rgba(201,139,83,0.08); }
+  @media (max-width: 760px) { .nav-links a:not(.nav-cta) { display: none; } }
+
+  /* ---------- hero ---------- */
+  header {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 96px;
+    padding-bottom: 64px;
+    position: relative;
+  }
+  .hero-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 8px 16px 8px 14px;
+    font-size: 12.5px;
+    letter-spacing: 0.03em;
+    color: var(--bone-dim);
+    margin-bottom: 30px;
+  }
+  .hero-status .pulse {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #5fae6e;
+    box-shadow: 0 0 0 0 rgba(95,174,110,0.6);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(95,174,110,0.55); }
+    70% { box-shadow: 0 0 0 7px rgba(95,174,110,0); }
+    100% { box-shadow: 0 0 0 0 rgba(95,174,110,0); }
+  }
+  h1 {
+    font-family: "Fraunces", serif;
+    font-weight: 350;
+    font-size: clamp(48px, 9vw, 132px);
+    line-height: 0.93;
+    letter-spacing: -0.02em;
+    margin-bottom: 34px;
+  }
+  h1 .ital { font-style: italic; color: var(--accent); font-weight: 300; }
+  .hero-lede {
+    font-size: clamp(18px, 2.3vw, 26px);
+    font-weight: 300;
+    line-height: 1.42;
+    max-width: 760px;
+    color: var(--bone);
+  }
+  .hero-lede b { font-weight: 500; color: var(--bone); }
+  .hero-meta {
+    margin-top: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 40px;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--bone-dim);
+  }
+  .hero-meta .dot { color: var(--accent); }
+  .scroll-cue {
+    position: absolute;
+    bottom: 30px; left: var(--gut);
+    font-size: 10.5px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .scroll-cue .bar { width: 1px; height: 34px; background: linear-gradient(var(--accent), transparent); animation: drop 2.4s ease-in-out infinite; transform-origin: top; }
+  @keyframes drop { 0%,100% { transform: scaleY(0.4); opacity:.4 } 50% { transform: scaleY(1); opacity:1 } }
+
+  /* ---------- section frame ---------- */
+  section { padding: clamp(80px, 11vw, 168px) 0; position: relative; }
+  .section-head { margin-bottom: clamp(44px, 6vw, 80px); max-width: 880px; }
+  .section-head h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 350;
+    font-size: clamp(30px, 4.6vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-top: 22px;
+  }
+  .divider { border-top: 1px solid var(--line); }
+
+  /* ---------- thesis ---------- */
+  .thesis { background: var(--bg-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .thesis-quote {
+    font-family: "Fraunces", serif;
+    font-weight: 300;
+    font-size: clamp(28px, 4.6vw, 60px);
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    max-width: 14.5em;
+  }
+  .thesis-quote em { font-style: italic; color: var(--accent); }
+  .thesis-sub {
+    margin-top: 42px;
+    max-width: 620px;
+    color: var(--bone-dim);
+    font-size: clamp(15px, 1.7vw, 18px);
+    font-weight: 300;
+    line-height: 1.6;
+  }
+
+  /* ---------- three lines of work ---------- */
+  .work-row {
+    display: grid;
+    grid-template-columns: 0.5fr 1.5fr;
+    gap: 28px 60px;
+    padding: clamp(38px, 4.5vw, 60px) 0;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+  .work-row:last-child { border-bottom: 1px solid var(--line); }
+  .work-row .idx {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .work-row h3 {
+    font-family: "Fraunces", serif;
+    font-weight: 400;
+    font-size: clamp(24px, 3.2vw, 38px);
+    line-height: 1.05;
+    margin-top: 14px;
+    letter-spacing: -0.01em;
+  }
+  .work-row .body p { font-size: clamp(15px, 1.7vw, 18px); font-weight: 300; color: var(--bone); line-height: 1.6; }
+  .work-row .body p + p { margin-top: 18px; }
+  .work-row .fit { margin-top: 22px; font-size: 14.5px; color: var(--bone-dim); font-weight: 300; line-height: 1.6; }
+  .work-row .fit b { color: var(--bone); font-weight: 500; }
+  @media (max-width: 760px) { .work-row { grid-template-columns: 1fr; gap: 6px; } }
+
+  /* ---------- selected work ---------- */
+  .credits { display: flex; flex-direction: column; }
+  .credit {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr auto;
+    gap: 24px;
+    align-items: baseline;
+    padding: 28px 4px;
+    border-top: 1px solid var(--line);
+    transition: padding-left .35s cubic-bezier(.2,.7,.2,1), background .35s ease;
+  }
+  .credit:last-child { border-bottom: 1px solid var(--line); }
+  .credit:hover { padding-left: 18px; background: linear-gradient(90deg, rgba(201,139,83,0.05), transparent 70%); }
+  .credit .title { font-family: "Fraunces", serif; font-size: clamp(19px, 2.2vw, 26px); font-weight: 400; letter-spacing: -0.01em; }
+  .credit .desc { font-size: 14.5px; color: var(--bone-dim); font-weight: 300; line-height: 1.5; }
+  .credit .tag { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); white-space: nowrap; justify-self: end; }
+  @media (max-width: 760px) {
+    .credit { grid-template-columns: 1fr; gap: 8px; }
+    .credit .tag { justify-self: start; }
+  }
+
+  /* ---------- current slate ---------- */
+  .slate { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .slate-card { background: var(--bg); padding: clamp(28px, 3.4vw, 44px); transition: background .35s ease; }
+  .slate-card:hover { background: var(--bg-soft); }
+  .slate-card .k { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+  .slate-card h3 { font-family: "Fraunces", serif; font-weight: 400; font-size: clamp(21px, 2.4vw, 28px); margin: 16px 0 12px; letter-spacing: -0.01em; line-height: 1.1; }
+  .slate-card p { font-size: 14.5px; color: var(--bone-dim); font-weight: 300; line-height: 1.6; }
+  @media (max-width: 680px) { .slate { grid-template-columns: 1fr; } }
+
+  /* ---------- relationships ---------- */
+  .rel-sublabel {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--bone-faint);
+    margin: 44px 0 18px;
+  }
+  .rel-list { display: flex; flex-wrap: wrap; gap: 12px; }
+  .rel-list span {
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13.5px;
+    color: var(--bone-dim);
+    font-weight: 300;
+    transition: border-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .rel-list span:hover { border-color: var(--accent); color: var(--bone); transform: translateY(-2px); }
+
+  /* ---------- contact ---------- */
+  .contact { text-align: center; padding-bottom: clamp(90px, 12vw, 180px); }
+  .contact h2 {
+    font-family: "Fraunces", serif;
+    font-weight: 350;
+    font-size: clamp(34px, 6.2vw, 84px);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+  }
+  .contact h2 .ital { font-style: italic; color: var(--accent); }
+  .contact .avail { margin: 32px auto 44px; max-width: 540px; color: var(--bone-dim); font-weight: 300; font-size: clamp(15px, 1.8vw, 18px); }
+  .contact-actions { display: inline-flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 30px;
+    border-radius: 100px;
+    font-size: 14.5px;
+    letter-spacing: 0.02em;
+    transition: transform .25s ease, background .25s ease, border-color .25s ease, color .25s ease;
+  }
+  .btn-primary { background: var(--accent); color: var(--bg); font-weight: 500; }
+  .btn-primary:hover { background: var(--bone); transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--bone); }
+  .btn-ghost:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px var(--gut);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 30px;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+    color: var(--bone-faint);
+    position: relative; z-index: 2;
+  }
+  footer .mark { font-size: 14px; }
+  footer a:hover { color: var(--bone-dim); }
+
+  /* ---------- reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 1s cubic-bezier(.2,.7,.2,1), transform 1s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="mark">Dan Zubrzycki <span>·</span> Bison&nbsp;Bison</a>
+  <div class="nav-links">
+    <a href="#selected">Producer</a>
+    <a href="#work">What I do</a>
+    <a href="#slate">Slate</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<header id="top">
+  <div class="wrap">
+    <p class="hero-status reveal"><span class="pulse"></span> Available for new work — full-time, fractional, or board</p>
+    <h1 class="reveal d1">Dan<br>Zubrzycki</h1>
+    <p class="hero-lede reveal d2">
+      I produce and build across <b>games, film, TV, and digital</b>. Seventeen years spent in the gaps between industries that still don't speak the same language, and getting things made there anyway.
+    </p>
+    <div class="hero-meta reveal d3">
+      <span>Producer &amp; operator</span>
+      <span class="dot">/</span>
+      <span>Founder, Bison&nbsp;Bison</span>
+      <span class="dot">/</span>
+      <span>Board &amp; advisory roles</span>
+      <span class="dot">/</span>
+      <span>Brooklyn, NY</span>
+    </div>
+  </div>
+  <div class="scroll-cue"><span class="bar"></span> Scroll</div>
+</header>
+
+<!-- THESIS -->
+<section class="thesis" id="thesis">
+  <div class="wrap">
+    <p class="eyebrow reveal">The thesis</p>
+    <blockquote class="thesis-quote reveal d1" style="margin-top:30px">
+      As content keeps moving toward <em>infinite and free</em>, the IP that wins is the IP communities help build. The audience isn't downstream of the property anymore. <em>It's part of the engine.</em>
+    </blockquote>
+    <p class="thesis-sub reveal d2">
+      So I build properties across formats from the start — games, audio, film, live — with the audience inside the machine instead of bolted on after. I develop my own slate this way, and I help talent, studios, and creator businesses build theirs.
+    </p>
+  </div>
+</section>
+
+<!-- PRODUCER / SELECTED WORK -->
+<section id="selected">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Producer — the last five years</p>
+      <h2>I pitched and built Trevor Noah's presence in the video game industry — from a cold pitch to a funded slate.</h2>
+    </div>
+
+    <div class="credits">
+      <div class="credit reveal">
+        <div class="title">JokeNite × Epic Games</div>
+        <div class="desc">Fortnite's first stand-up comedy special. Produced with Evil Eye Studios. Exceeded Epic's internal success model by nearly 2×.</div>
+        <div class="tag">Games / Live</div>
+      </div>
+      <div class="credit reveal">
+        <div class="title">MSNBC / Time Studios</div>
+        <div class="desc">Co-EP credits on <em>DeSantis vs. Martha's Vineyard</em>, <em>XCLD</em>, and <em>Serving In Secret</em>.</div>
+        <div class="tag">Documentary</div>
+      </div>
+      <div class="credit reveal">
+        <div class="title">Gates Foundation Grant</div>
+        <div class="desc">$750K from the Foundation's Women's Leadership arm for women game developers in the Global South.</div>
+        <div class="tag">Financing</div>
+      </div>
+      <div class="credit reveal">
+        <div class="title">ImpactX Financing</div>
+        <div class="desc">$500K closed for transmedia game and feature co-development on original IP.</div>
+        <div class="tag">Financing</div>
+      </div>
+      <div class="credit reveal">
+        <div class="title">Midsummer Studios</div>
+        <div class="desc">Identified, vetted, and closed seed investment.</div>
+        <div class="tag">Deal / Seed</div>
+      </div>
+      <div class="credit reveal">
+        <div class="title">Game Jam Program</div>
+        <div class="desc">Bi-annual program built with Cinereach, Anima Interactive, and the Carmack Collective.</div>
+        <div class="tag">Program</div>
+      </div>
+    </div>
+
+    <p class="thesis-sub reveal" style="margin-top:46px; max-width:680px;">
+      That run is what put me on boards and in advisory seats across games — including the <b style="color:var(--bone);font-weight:500">XP&nbsp;Fund</b> — and built the relationships the work runs on now.
+    </p>
+  </div>
+</section>
+
+<!-- THREE LINES OF WORK -->
+<section id="work" class="divider">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">What I can do for you</p>
+      <h2>Three things, one set of eyes across all of them.</h2>
+    </div>
+
+    <div class="work-row reveal">
+      <div class="idx">01 — Advisory</div>
+      <div class="body">
+        <h3>Advisory &amp; Board</h3>
+        <p>Most companies moving between games, film, TV, and digital need someone in the room who speaks all of it. That's the seat I fill — on a board, in an advisory role, or fractional. Slate strategy, deals, business development, building creative teams, and translating between industries that haven't figured each other out yet.</p>
+        <p class="fit"><b>Who it's for:</b> talent-led production companies with transmedia ambitions and no in-house operator. Creators and streamers ready to build studios or original IP. Capital looking for a real way into indie film, TV, digital, and games.</p>
+      </div>
+    </div>
+
+    <div class="work-row reveal">
+      <div class="idx">02 — Producing</div>
+      <div class="body">
+        <h3>Producing</h3>
+        <p>The work I want more of: producing for mid-size creators, brands, and storytelling groups — the ones with a real, paying audience and a product bigger than the channel it lives on. Picture a Worlds Beyond Number: tens of thousands of Patreon subscribers, a devoted community, and IP ready to travel. I'm the translator, producer, and executor who takes that to market — across games, audio, film, and live, with one set of hands instead of three.</p>
+        <p class="fit"><b>Who to send me:</b> storytelling groups and creators with a deeply engaged, paying audience and IP that wants to live in more than one format. Mid-size brands building original content and products. Teams sitting on something with a community already attached, who need an operator to actually ship it.</p>
+      </div>
+    </div>
+
+    <div class="work-row reveal">
+      <div class="idx">03 — Development</div>
+      <div class="body">
+        <h3>360 IP Development</h3>
+        <p>As content moves toward infinite and free, the IP that wins is the IP communities help build. I design properties across formats from the start — games, audio, film, live — with the audience as part of the engine, not an afterthought.</p>
+        <p class="fit"><b>Who to send me:</b> creators with real communities ready to build IP instead of chasing it. Studios and streamers after original IP that's transmedia-native, not adaptation-only. Partners who see physical and live formats as places to make new properties.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUILDER -->
+<section id="builder" class="divider">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Proof</p>
+      <h2>I build the thing that isn't there yet — and media is just where I do it now.</h2>
+    </div>
+    <p class="thesis-sub reveal d1" style="max-width:780px; color:var(--bone); margin-bottom:8px;">
+      The instinct travels: find the gap, build the team, ship the thing. I've built and scaled operations from the ground up, and spent a decade-plus as a working writer-creator. It's the same muscle a media company — or a media startup — hires when it's time to actually build.
+    </p>
+
+    <div class="slate reveal d2" style="margin-top:40px;">
+      <div class="slate-card">
+        <div class="k">2019–2020 · Operator</div>
+        <h3>Director of Customer Success, SETVI</h3>
+        <p>Led a team of five at a B2B CRM serving the largest restaurant, hospitality, and supply companies in the western hemisphere — Middleby, Hoshizaki, PJP. Cut product implementation from six weeks to ten business days, and oversaw 4× user growth across C-suite teams in the US, Europe, Asia, and Australia.</p>
+      </div>
+      <div class="slate-card">
+        <div class="k">2010–2022 · Writer-Creator</div>
+        <h3>Freelance Writer, Creator &amp; Consultant</h3>
+        <p>A decade-plus writing and building for clients large and small — copywriting, ghostwriting, technical writing, brand and creative direction. The rebrand of Siembra Azul Tequila; screenplay editing on <em>Thunder Road</em> (SXSW 2018 Best Narrative Feature); ghostwritten business thought-leadership for Silicon Valley founders and authors.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENT SLATE -->
+<section id="slate" class="divider">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Now — Bison Bison</p>
+      <h2>The current slate.</h2>
+    </div>
+
+    <div class="slate">
+      <div class="slate-card reveal">
+        <div class="k">Fellowship</div>
+        <h3>The Raidiant Fellowship</h3>
+        <p>A streamer-to-studio-founder program built with Raidiant, the women-led gaming production agency and esports vertical of New Meta Entertainment. Contract executed; partner-led fundraising underway.</p>
+      </div>
+      <div class="slate-card reveal d1">
+        <div class="k">Packaging / Financing</div>
+        <h3>Planet 3 — Story Wave Media</h3>
+        <p>Packaging and financing partner on <em>Planet 3</em>, a narrative-driven climate-change simulator. Attaching E-Line Media (Alan Gershenfeld) as developer.</p>
+      </div>
+      <div class="slate-card reveal">
+        <div class="k">Original IP — working title</div>
+        <h3>The Creator Retreat</h3>
+        <p>A retreat model using collaborative tabletop campaigns as a generative format for original IP. The 360 development thesis in physical form.</p>
+      </div>
+      <div class="slate-card reveal d1">
+        <div class="k">Board / Grant-making</div>
+        <h3>XP Fund</h3>
+        <p>Board member of a grant-making fund supporting underrepresented voices in games. Plus an independent producing slate active across games, audio, and feature.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RELATIONSHIPS -->
+<section id="relationships" class="divider">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <p class="eyebrow">Operating relationships</p>
+      <h2>The rooms I'm already in.</h2>
+    </div>
+    <div class="rel-list reveal d1">
+      <span>CAA</span>
+      <span>UTA</span>
+      <span>WME</span>
+      <span>Anonymous Content</span>
+      <span>Sugar23</span>
+      <span>Epic Games</span>
+      <span>Time Studios</span>
+      <span>ImpactX</span>
+      <span>Cinereach</span>
+      <span>Anima Interactive</span>
+      <span>Code Coven</span>
+      <span>EIF</span>
+      <span>Fourth Wall Management</span>
+      <span>E-Line Media</span>
+      <span>Raidiant / New Meta</span>
+      <span>F4 Fund</span>
+      <span>Betaworks</span>
+      <span>Krafton</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact divider">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="justify-content:center; display:flex">Let's talk</p>
+    <h2 class="reveal d1" style="margin-top:24px">Open to the right seat —<br>full-time, <span class="ital">fractional</span>, or a partnership.</h2>
+    <p class="avail reveal d2">If you're building across games, film, TV, and digital and want someone who's actually done it, let's find time. I'm in New York.</p>
+    <div class="contact-actions reveal d2">
+      <a class="btn btn-primary" href="mailto:dan@bisonbison.studio">dan@bisonbison.studio →</a>
+      <a class="btn btn-ghost" href="tel:+12672290167">267-229-0167</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="#top" class="mark">Dan Zubrzycki <span>·</span> Bison&nbsp;Bison</a>
+  <span>Brooklyn, NY &nbsp;·&nbsp; <a href="mailto:dan@bisonbison.studio">dan@bisonbison.studio</a> &nbsp;·&nbsp; <a href="tel:+12672290167">267-229-0167</a></span>
+  <span>© 2026</span>
+</footer>
+
+<script>
+  // nav background on scroll
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 40);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+</script>
+
+</body>
+</html>
